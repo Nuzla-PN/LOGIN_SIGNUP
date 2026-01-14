@@ -1,3 +1,5 @@
+//3
+
 const db = require('../models/db')
 const bcrypt = require('bcrypt');
 const user = require('../models/user');
@@ -5,8 +7,8 @@ const jwt = require ('jsonwebtoken')
 module.exports = {
     signUp:async(req,res)=>{
        try{
-        const {usernamebox,emailbox,passbox}=req.body  //th
-        // console.log(usernamebox);is is the req from frontend
+        const {usernamebox,emailbox,passbox}=req.body  //this is the req from frontend
+        // console.log(usernamebox);
         // res.send(usernamebox)
         const emailpattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if(!emailpattern.test(emailbox)){
@@ -15,7 +17,7 @@ module.exports = {
                 message: "Invalid Email Format"
             })
         }
-        const existingemail = await db.User.findOne({emailbox})
+        const existingemail = await db.User.findOne({emailbox}) //User is the model
         if(existingemail){
             return res.status(400).json({
                 success:false,
@@ -31,6 +33,7 @@ module.exports = {
         }
         const salt =  await bcrypt.genSalt(10);
         const hashedpassbox = await bcrypt.hash(passbox,salt);
+
         const user = await db.User.create({usernamebox,emailbox,hashedpassbox}); 
         res.status(201).json({ // new resouce was created succesfull
                 success:true,

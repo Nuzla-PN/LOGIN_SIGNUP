@@ -1,7 +1,9 @@
+//1
+
 //To Create SChema AND Model
 
 const mongoose = require ('mongoose')
-const Schema = mongoose.Schema;
+const Schema = mongoose.Schema; 
 
 //THIS THE SCHEMA OF REGISTER PAGE
 const userSchema = new Schema ({     
@@ -27,4 +29,4 @@ const userSchema = new Schema ({
 
 //This is the MODEL of Register Page
 
-module.exports = mongoose.model('User',userSchema)
+module.exports = mongoose.model('User',userSchema) //User is the model name and Userschema is the schema name

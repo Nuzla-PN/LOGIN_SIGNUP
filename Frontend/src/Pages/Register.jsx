@@ -1,3 +1,5 @@
+//4
+
 import React, { use, useState } from 'react'
 import './Login.css'
 import { Link, useNavigate } from 'react-router-dom';
@@ -36,7 +38,7 @@ console.log(user);
   // Email format validation
 
               const emailpattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-              if(emailbox&&!emailpattern.test(emailbox)){
+              if(emailbox&&!emailpattern.test(emailbox)){ // ie if emailbox is not empty and email is invalid show "invalid email format"
                 newError.emailbox="Invalid email format"
                 // setError({emailbox:"Invalid email format"});
                 // return
